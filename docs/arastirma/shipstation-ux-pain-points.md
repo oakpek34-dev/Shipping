@@ -1,225 +1,278 @@
 # ShipStation user pain points and competitor strengths: input for a simpler US multi-carrier shipping SaaS
 
-Research date: 2026-12-10. Scope: 2024-2026 material where available; older material is marked.
+Research date: 2026-12-10 (second pass: review pages read directly). Scope: 2024-2026 material; older material is marked and excluded from counts.
 
-## 0. How to read this report (method and limits)
+## Doğrulama durumu
 
-**Important limits. Read these before relying on anything below.**
+Verification pass on 2026-12-10. Pages were loaded with plain HTTP (Shopify) or a headless Chromium browser (everything else) and the full review text was read. No CAPTCHA or login wall was bypassed.
 
-- **No review page could be opened directly.** Direct page fetches failed for every site tried (apps.shopify.com, trustpilot.com, g2.com, capterra.com, community.shipstation.com): those hosts are outside this session's allowed network domains. All evidence below therefore comes from **web-search result excerpts and search-generated summaries of those pages**, not from reading the full pages. I could not check surrounding context, exact review dates, or reviewer identity.
-- **Reddit was not accessible at all** (the search tool refuses reddit.com). No r/ecommerce, r/shopify, r/FulfillmentByAmazon, r/EtsySellers, r/smallbusiness or r/Flipping thread was read. The only Reddit claim that surfaced is second-hand (a third-party blog citing a Reddit user) and is marked unverified.
-- **Hacker News** was searchable but has almost nothing relevant from 2024-2026.
-- **No verbatim quotes are presented as quotes.** All examples are paraphrases of search excerpts. Do not cite them as user quotes without opening the URL.
-- **Dates**: many sources show only relative dates or mix years. Where a date is known it is given; otherwise "undated".
-- **Ranking** in section 1 is my qualitative judgment of how often each theme recurred across sources in this session. It is not a count of reviews.
-- **Third-party blogs** (ship-audit.com, checkthat.ai, hackceleration.com, statusbird.io, etc.) are often affiliate or competitor content. They are used for pricing facts and outage timelines only, and flagged.
-- Aggregate ratings seen (snapshots, not verified live): G2 about 4.3/5 from ~588 reviews; Capterra ~973 reviews with 92% positive sentiment; Trustpilot about 3.0-3.4/5 (~644 reviews); Shopify App Store about 4.0-4.3 with roughly 13-20% one-star; Google Play mobile app about 2.1-2.2 (~914-958 reviews); Apple App Store 4.6 (321 ratings).
+| Site | Access | What was read in full | In scope (2024-2026) and counted |
+|---|---|---|---|
+| Shopify App Store, ShipStation | Read (HTTP 200) | 4 pages of 1-2 star reviews, newest first (40 reviews, 2025-03-26 to 2026-09-18); the 3-star page (10 reviews, only 2 from 2024-2025); newest-first page 1 (10 reviews, 2026-09 to 2026-11) | 51 reviews (42 low or mid rating, 9 recent positive) |
+| Trustpilot, shipstation.com | Read via browser (server answers 403 to plain clients but the page renders) | 4 pages of 1-2 star reviews (80 reviews, 2026-02-11 to 2026-12-02); 3-star page (20 reviews, 2025-01-29 to 2026-09-02); newest-first page 1 (20 reviews, 8 of them duplicates of the low-star set) | 112 unique reviews |
+| Capterra, ShipStation | Read via browser | 2 pages, "most helpful" order (43 full reviews; 32 dated 2025-2026, the rest 2017-2024) | 32 reviews |
+| community.shipstation.com | Read via browser. Forum has moved to a new platform; old `/t5/...` links redirect. Forum search returns 403, so threads were picked from board listings and the old report's links | 34 threads (29 from 2024-2026, 5 from about 2023). Dates on the forum are relative ("4 months ago"); months given below are approximations | 29 threads |
+| shipstation.com/pricing | Read via browser | Current plan table and FAQ | used for pricing facts |
+| Competitors | Read | Pirate Ship: Trustpilot, 34 unique reviews (2026-09 to 2026-12). Easyship: Trustpilot, 20 (2026-10 to 2026-12). Veeqo: Trustpilot, 20 (2026-03 to 2026-12). Shippo: Shopify App Store, 18 unique (2025-07 to 2026-11). ShippingEasy: Capterra, 25 (mostly 2018-2022, 4 from 2024-2025). Ordoro: Capterra, 25 (mostly 2013-2022, 1 from 2025) | see section 3 |
+| **G2** | **Inaccessible** | Browser gets HTTP 403 with an empty page; the fetch tool cannot resolve the host | none. All G2 statements from the earlier version are unverified and were removed or marked |
+| **Reddit** | **Inaccessible** | old.reddit.com redirects to a login wall; www.reddit.com shows "blocked by network security"; `.json` endpoints return 403; the fetch tool refuses reddit.com; web search surfaced no Reddit threads | none. No r/ecommerce, r/shopify, r/EtsySellers, r/smallbusiness, r/Flipping or r/FulfillmentByAmazon thread was read |
+| Two forum threads from the earlier version | Not found | "The worst Price Increase I have ever experienced" and "Feedback: ShipStation Connect printing defaults" now redirect to the forum home page; "Automation Rules based on line items" returns Access Denied | claims sourced only to these were removed |
 
-Label key: **[V]** = seen in a search excerpt from the named source. **[3P]** = third-party blog/aggregator claim, not verified against a primary source. **[I]** = my inference.
+Totals: 224 in-scope ShipStation reviews/threads read; 183 of them contain at least one complaint and were coded by theme (one item can carry several themes). Shopify and Trustpilot samples were deliberately filtered to low ratings, so counts show **what unhappy users complain about**, not how common unhappiness is. Aggregates seen on the pages: Shopify 4.3 (72% five-star, 18% one-star); Trustpilot 3.5 from 741 reviews; Capterra 4.6 from 974 (ease of use 4.5, customer service 4.3).
+
+Raw page text and the theme coding are in `/tmp/claude-0/s/614410779937/scratchpad/research/verify/` (temporary).
+
+## 0. How to read this report
+
+- **[R]** = read directly on the page in this pass. **[3P]** = third-party blog/aggregator claim, still unverified. **[I]** = my inference.
+- Examples are paraphrases. No usernames. Do not present them as quotes.
+- Source keys used below:
+  - **SH-n** = Shopify 1-2 star list, page n: https://apps.shopify.com/shipstation/reviews?ratings%5B%5D=1&ratings%5B%5D=2&sort_by=newest&page=n
+  - **TP-n** = Trustpilot 1-2 star list, page n: https://www.trustpilot.com/review/shipstation.com?sort=recency&stars=1&stars=2&page=n
+  - **TP3** = Trustpilot 3-star list: https://www.trustpilot.com/review/shipstation.com?sort=recency&stars=3
+  - **CAP-n** = Capterra page n: https://www.capterra.com/p/155621/ShipStation/reviews/?page=n
+  - Forum threads are given as full URLs.
+- Counts are "number of distinct in-scope reviews/threads that mention the theme" out of the 183 coded. Coding was done by one reader in one pass; treat numbers as plus or minus a few.
 
 ---
 
-## 1. ShipStation pain points, ranked by how often they came up
+## 1. ShipStation pain points, ranked by number of reviews/threads read
 
-### 1. Pricing, price increases and feature paywalls (most frequent, most emotional)
+| # | Theme | Count | Shopify | Trustpilot | Capterra | Forum |
+|---|---|---|---|---|---|---|
+| 1 | Support unreachable or ineffective | 90 | 18 | 53 | 6 | 13 |
+| 2 | Billing: carrier adjustments, cancellation, refunds, wallet, duplicate charges | 54 | 12 | 38 | 2 | 2 |
+| 3 | Pricing, price increases, feature paywalls | 31 | 6 | 14 | 6 | 5 |
+| 4 | UI complexity, clutter, "new version" | 24 | 3 | 10 | 8 | 3 |
+| 5 | Known bugs left unfixed for weeks or months | 23 | 5 | 13 | 1 | 4 |
+| 6 | Order sync failures, stuck imports, outages | 18 | 6 | 8 | 0 | 4 |
+| 7 | Login, lockouts, account suspension, security friction | 13 | 6 | 2 | 2 | 3 |
+| 8 | Printing and ShipStation Connect | 12 | 2 | 6 | 0 | 4 |
+| 9 | Carrier connection and coverage problems | 10 | 5 | 4 | 1 | 0 |
+| 9 | International: customs documents, duties (DDP), AES | 10 | 6 | 3 | 1 | 0 |
+| 11 | Onboarding and setup friction | 6 | 3 | 2 | 1 | 0 |
+| 12 | Claims and insurance handling | 5 | 0 | 5 | 0 | 0 |
+| 12 | Silent default changes and upsell prompts | 5 | 1 | 1 | 0 | 3 |
+| 12 | Reporting gaps | 5 | 0 | 3 | 0 | 2 |
+| 15 | Batch, combine, split, multi-package | 4 | 1 | 1 | 0 | 2 |
+| 16 | Speed | 3 | 0 | 1 | 2 | 0 |
+| 16 | Inventory | 3 | 0 | 0 | 3 | 0 |
+| 16 | Unwanted sales calls | 3 | 0 | 3 | 0 | 0 |
+| 19 | Automation rules | 2 | 0 | 0 | 0 | 2 |
+| 19 | Mobile app | 2 | 0 | 0 | 0 | 2 |
 
-What happened, per sources:
-- May 2025: API access restricted to Gold tier and above. [V] https://community.shipstation.com/t5/ShipStation-Features/ShipStation-Tripling-Fees-starting-May-25/m-p/27712
-- July 8, 2025: eight legacy plans replaced by three volume-billed tiers (Starter, Standard, Premium); API access and connecting your own carrier accounts sit behind Standard; legacy accounts may pay a $5-$95/month carrier-connection fee. [3P] https://ship-audit.com/shipstation-review/ , https://checkthat.ai/brands/shipstation/pricing
-- Example cited: 1,000 shipments/month went from $59.99 (old Silver) to $149.99 (Standard). [3P] https://ship-audit.com/how-much-does-shipstation-cost/
+### 1. Support unreachable or ineffective (90)
 
-Representative user reports (paraphrased):
-- A forum user said the API gating nearly tripled their monthly cost; another said their annual cost went from $600 to $1,800 for the same API endpoints. [V] https://community.shipstation.com/t5/ShipStation-Features/ShipStation-Tripling-Fees-starting-May-25/m-p/27755 , https://community.shipstation.com/t5/Account-Settings/The-worst-quot-Price-Increase-quot-I-have-ever-experienced/idi-p/27976 (2025)
-- Users on Bronze/Silver reported forced upgrades (one from $30 to $100/month; one from $89.99 to $139.99), with about a month's notice and copy-paste support replies. [V] https://community.shipstation.com/t5/ShipStation-Features/Shipstation-s-Announcement-of-Policy-Changes-API-Super/m-p/27962 (2025)
-- A separate thread objects to a monthly surcharge for adding your own carrier account (a $20/month FedEx example; a Trustpilot reviewer cites $30/month if you do not use ShipStation's carrier rates). [V] https://community.shipstation.com/t5/ShipStation-Features/Extra-20-month-to-add-Fedex-to-my-list-of-carrier-accounts/m-p/19335 , https://au.trustpilot.com/review/shipstation.com?page=7 (dates unclear, roughly 2023-2025)
-- A thread titled "Extra $50 per month to use your broken features? ABSOLUTELY NOT" exists (title seen only; content not read). [V title only] https://community.shipstation.com/t5/ShipStation-Features/Extra-50-per-month-to-use-your-broken-features-ABSOLUTELY-NOT/td-p/27528
-- G2 reviewers list "expensive" as the top trade-off; one describes a price rise that moved needed tools to a higher tier; another objects that carrier insurance was removed in favour of ShipStation's own insurance product. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons (undated)
-- Unverified: a blog says a Reddit user reported a 10x increase on a low-volume account. [3P, not verified] https://checkthat.ai/brands/shipstation/pricing
+The dominant complaint, and usually attached to another problem: something breaks, then nobody resolves it.
 
-Where users said they were going: EasyPost, Shippo, Easyship, Pirate Ship, Veeqo, ShipRush, ReadyShipper. [V] https://community.shipstation.com/t5/ShipStation-Features/who-to-ditch-ShipStation-for-now-that-fees-are-tripling/m-p/27850
+- A premium-plan user describes a repeating cycle: issue reported with evidence, "escalated", no ETA, no owner, replies that read as AI-generated; some issues take months or are never fixed. [R] https://community.shipstation.com/shipstation-features-3/shipstation-support-has-become-nearly-unusable-even-on-a-premium-plan-6232 (about Oct 2026)
+- A ticket escalated to senior support got no update for over three weeks; chat agents said they cannot act on escalated tickets. [R] TP-4, 2026-03-16
+- Each chat reply took 13-24 minutes, so one conversation consumed a day and ended with help-article text. [R] SH-3, 2025-10-10
+- Also read: no phone support any more and chat staffed at a lower level (TP-3, 2026-06-04); a user had to ask the AI assistant about ten times to reach a person (TP-2, 2026-07-30); support chat disabled and the cases link dead (forum, about Jun 2026, https://community.shipstation.com/shipstation-features-3/support-chat-is-shipstation-is-disabled-again-6060); cases created by the AI bot vanish from the case list (forum, about Aug 2026, https://community.shipstation.com/order-source-integrations-4/shopify-stuck-for-3-weeks-is-support-gone-6166).
+- Counterpoint [R]: 14 of the 20 newest Trustpilot reviews (2026-11-12 to 2026-12-09) and all 9 other reviews on Shopify's newest page are positive; most of these (6 of the 9 on Shopify) praise a named onboarding or support person. One 4-star review notes a chat wait of over an hour (2026-11-19). The pricing page states Starter has email and chat only; phone support starts at Standard. [I] Human help at onboarding is good; help after something breaks is where reviews turn negative.
 
-### 2. Customer support quality
+### 2. Billing: adjustments, cancellation, refunds, wallet (54)
 
-- Forum user reported a two-week support response time; Trustpilot reviewer reported no response in over two weeks on an "escalated" issue. [V] https://community.shipstation.com/t5/ShipStation-Features/who-to-ditch-ShipStation-for-now-that-fees-are-tripling/m-p/27850 , https://uk.trustpilot.com/review/shipstation.com
-- Shopify reviewers: no reply to a ticket for almost a month; email replies take 2-3 business days; no phone support; support can take days to begin investigating. [V] https://apps.shopify.com/shipstation/reviews?ratings%5B%5D=1 (mostly 2025-2026, individual dates not confirmed)
-- G2 reviewers: 20 minutes on hold; had to ask the AI assistant repeatedly before reaching a person. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- Counterpoint: many reviewers on Trustpilot/Shopify/Capterra call support friendly and quick on technical problems; praise often names a dedicated onboarding specialist. Quality appears to vary by plan and issue type (billing disputes fare worst). [V] https://www.trustpilot.com/review/shipstation.com?page=6
+Sub-counts (approximate): carrier adjustments 16; cancellation or charges after cancelling 10; duplicate or unexplained charges, wallet balance and refund problems about 28.
 
-### 3. Order sync delays, failures and outages
+- Adjustments: a long-time user asked about a $103 charge shown as a "Purchase"; support could not name the shipment, adjustment ID, measured dimensions or breakdown. [R] TP-2, 2026-08-04. Another lost over half the account balance to adjustments that were not communicated or visible on the dashboard. [R] TP-4, 2026-03-19. A forum user says adjustment lists cannot be exported and must be copied by hand into a spreadsheet. [R] https://community.shipstation.com/shipstation-features-3/we-are-suddenly-receiving-adjustments-from-ups-for-incorrect-carton-dimensions-dim-6289 (about Nov 2026)
+- Late adjustments: charged for a shipment from six months earlier, then told it was past the dispute window. [R] SH-3, 2025-12-04. A -$117 adjustment appeared two months after shipping. [R] TP-4, 2026-03-13
+- Cancellation: only the admin user sees the cancel option, phone unanswered, chat is a bot, and the cancellation was processed after the renewal charge. [R] TP-1, 2026-10-05. Cancelling online returned an error; refund refused because the cancel was "late". [R] TP-4, 2026-04-25. Charged for a non-existent account after cancelling. [R] SH-2, 2026-02-28
+- Duplicate charges and wallet: a $550 top-up was charged three times. [R] SH-3, 2025-10-06. Charged $250 (three times) for a label that never printed, called a "ghost label". [R] TP-2, 2026-08-09. Minimum wallet top-up larger than the label needed, hard to get the remainder back. [R] SH-4, 2025-06-03
+- Vendor position [R]: community manager replies say these charges are post-delivery carrier adjustments passed through. https://community.shipstation.com/shipstation-features-3/misleading-ups-pricing-6262 (about Oct 2026)
 
-- Shopify reviewers report imports taking 40+ minutes, or over one to two hours. [V] https://apps.shopify.com/shipstation/reviews?page=4&rating=1
-- Edits made in Shopify after import (address change, location change, hold tag removed, split fulfilment) do not flow through; one reviewer said support called this "working as intended"; the vendor's public reply acknowledged order updates, location changes and splitting as real pain points. [V] https://apps.shopify.com/shipstation/reviews?ratings%5B%5D=2&page=1
-- A review dated 2026-09-18 says the connection must be refreshed by logging out and back in, and updates still do not sync; another 2026 reviewer says it constantly loses connection. [V] https://apps.shopify.com/shipstation/reviews
-- Outages (third-party status trackers, durations approximate): 2026-04-08 Orders page stuck loading / imports degraded (~16 h); 2026-04-14 imports from all stores stopped (~21 h), followed by a flood of queued orders and duplicate orders for merchants who re-imported; further incidents listed for 2026-05-06, 08-28 (Orders grid would not load), 09-17 (ShipStation Connect degraded), 11-11 (postage funding), 11-12 (slowness). [3P] https://statusbird.io/blog/shipstation-april-2026-outage-postmortem , https://isdown.app/status/shipstation/incidents/568017-degraded-performance-orders-page-loading-imports , https://www.pulsapi.com/services/shipstation/incidents
+### 3. Pricing, price increases and paywalls (31)
 
-### 4. Billing, carrier adjustments, cancellation and refunds
+Facts read first-hand:
+- Current plans at 50 shipments/month: Starter $14.99 (3 users, email support), Standard $29.99 (10 users; adds combine and auto-split, bringing your own carrier accounts, Shipping API, phone support), Premium $349.99. FAQ: no fee to connect carriers, but plans registered before 2025-07-08 "may incur additional fees". [R] https://www.shipstation.com/pricing/ (read 2026-12-10)
+- May 2025: API access moved to Gold and above. Users report $19.99 to $139.99, $49.99 to $119.99, and "nearly triple", with about a month's notice and copy-paste support replies. [R] https://community.shipstation.com/shipstation-features-3/shipstation-tripling-fees-starting-may-25-1869 , https://community.shipstation.com/shipstation-features-3/shipstation-s-announcement-of-policy-changes-api-super-disappointing-1892 (2025)
+- Fee for using your own carrier account on legacy plans: $5 Starter, $20 Bronze, $30 Silver, $40 Gold, $60 Platinum, $95 Enterprise, per a support answer relayed in the forum. [R, about 2023, outside the count] https://community.shipstation.com/shipstation-features-3/extra-20-month-to-add-fedex-to-my-list-of-carrier-accounts-862
 
-- Carrier adjustments: Trustpilot reviewer describes a ~$103 UPS adjustment shown as a "Purchase" with no shipment ID, measurements or breakdown; another was charged for adjustments from six months earlier; others say adjustments are buried in a report. ShipStation's replies say adjustments come from the carrier and are passed through. [V] https://www.trustpilot.com/review/shipstation.com?page=6 , https://nz.trustpilot.com/review/shipstation.com (2025-2026, relative dates)
-- Cancellation: reviewers say they could not cancel online, only the admin user sees the cancel option, phone line unanswered, charges continued after cancellation; one was told 30 days to close the account and 14 more for a refund. [V] https://uk.trustpilot.com/review/shipstation.com , https://ie.trustpilot.com/review/shipstation.com?page=3
-- Shopify reviewers: charged for a non-existent account after cancelling; a balance top-up of $550 charged three times; trial user charged three times for one label that was never produced; an October 2025 review alleges duplicate charges. [V] https://apps.shopify.com/shipstation/reviews?ratings%5B%5D=1 , https://apps.shopify.com/reviews/1906273
-- Refund timing for voided labels is delayed to cover possible post-shipment adjustments (vendor reply, 2026). [V] https://nz.trustpilot.com/review/shipstation.com
+Examples:
+- Costs went from about $500 to $2,100 a year through carrier fees, API fees and user fees; moving to Shippo. [R] TP-2, 2026-08-19
+- Features moved to the premium tier over four years; the new structure takes them from $90 to over $500 a month; migrating after more than a million shipments. [R] TP-3, 2026-04-29
+- Combine orders is no longer in Starter; a seasonal plant seller with no use for other Standard features is leaving after almost ten years. The community manager confirmed the gating and offered a manual copy-the-tracking-number workaround. [R] https://community.shipstation.com/shipstation-features-3/combine-orders-now-a-standard-feature-6191 (about Sep-Nov 2026)
+- Also read: rate shopping not on the base plan, so the reviewer switched (CAP-1, 2025-07-14); label rates higher than Shopify's or USPS Click-N-Ship (TP3, 2025-05-10; TP-1, 2026-09-21); packing-slip fields moved behind a higher tier after a forced plan change (TP-4, 2026-04-16).
+- Destinations named by leavers [R]: EasyPost, Shippo, Easyship, Pirate Ship, ShipRush, Veeqo. https://community.shipstation.com/shipstation-features-3/who-to-ditch-shipstation-for-now-that-fees-are-tripling-1899 (2025); SH-4, 2025-08-05
+- Still unverified [3P]: the "eight legacy plans replaced" detail and the $59.99 to $149.99 example at 1,000 shipments.
 
-### 5. UI complexity, learning curve and the "new layout"
+### 4. UI complexity and the "new version" (24)
 
-- G2's review summary flags a clunky interface and "not user-friendly"; Capterra reviewer says the busy interface is overwhelming at first and takes time to master. [V] https://www.g2.com/products/shipstation/reviews , https://www.capterra.com/p/155621/ShipStation/reviews/?page=6
-- Software Advice reviewers: features buried behind menus; advanced tools need non-intuitive setup. [V] https://www.softwareadvice.com/scm/shipstation-profile/reviews/
-- Forum "New Layout Feedback" board (mostly 2022-2024, older): extra clicks to filter to awaiting-shipment, search returning years-old orders, hotkeys stopped working, features removed, no option to revert. [V, older] https://community.shipstation.com/t5/New-Layout-Feedback/Let-s-list-all-the-things-wrong-with-the-new-Shipstation-since/idi-p/14438 , https://community.shipstation.com/t5/New-Layout-Feedback/New-Layout-is-horrible-missing-a-ton-of-features-from-the-old/idc-p/16058
-- Capterra reviewer: printing a quick one-off label is a bit clunky. [V] https://www.capterra.com/p/155621/ShipStation/reviews/?page=2
-- Counterpoint: "ease of use" is also the most-cited G2 positive; one G2 reviewer was comfortable in 10-15 minutes. Basic flow is fine; depth is where people struggle. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
+- The interface changed, is less user-friendly, and making labels takes longer. [R] TP-2, 2026-08-17. "Version 3" called unusable by a long-time user. [R] TP-1, 2026-10-22
+- Features buried behind menus; advanced tools need non-intuitive setup; complicated when first learning with multiple stores or carriers. [R] CAP-2, 2026-05-05. Multiple clicks to reach things. [R] CAP-1, 2026-11-13
+- Creating a single manual shipment not tied to a store is too hard. [R] TP3, 2025-10-24; similar on TP3, 2025-02-10 and CAP-2, 2026-01-09 (quick labels "a little clunky")
+- Easy-to-misclick buttons next to the ones users need ("save by using this other method", "Flag Address"). [R] https://community.shipstation.com/shipstation-features-3/another-button-to-try-not-to-click-6064 (about Jun 2026)
+- Counterpoint [R]: several positive reviews call label creation a one- or two-click job (Trustpilot, 2026-12-08), and one 1-star review says the label dashboard is fast and easy "when it functions" (TP-2, 2026-07-13).
 
-### 6. Speed and performance
+### 5. Known bugs left unfixed (23)
 
-- G2 summary: slow performance and unresolved bugs recur. [V] https://www.g2.com/products/shipstation/reviews
-- Forum (2022-2024, older): rate display about 5x slower than the old version; a label taking 5 minutes; 1-2 second hang per typed digit; rates re-fetch after every field edit; page auto-refresh disrupts work; orders page "incredibly slow since update". [V, older] https://community.shipstation.com/t5/ShipStation-Features/Problems-and-reaction-time-with-new-version/m-p/15121 , https://community.shipstation.com/t5/New-Layout-Feedback/Stop-auto-refresh-rate/idi-p/15235 , https://community.shipstation.com/t5/ShipStation-Features/order-page-problem-works-INCREDIBLY-slow-since-update/m-p/20513
-- Shopify reviewers say the post-update interface slowed fulfilment. [V] https://apps.shopify.com/shipstation/reviews?ratings%5B%5D=1
-- 2026 status incidents include Orders grid unable to load and intermittent slowness. [3P] https://www.pulsapi.com/services/shipstation/incidents
-- Caveat: I found no clear 2025-2026 first-hand evidence on day-to-day speed beyond review summaries and incident logs.
+- An integration double-counts tax on every order and corrupts accounting data; reported August 2025, unresolved nine months later. [R] TP-4, 2026-04-24 (same case on CAP-1, 2026-04-28)
+- Shopify shipping-notification emails stopped being triggered because of a wrong field in the API call; root cause supplied by the customer; unfixed for weeks. [R] TP-3, 2026-07-09
+- Missing product images blocked volume shipping; told it is a known issue and fixes ship on two-week cycles. [R] TP-4, 2026-04-16
+- Every Shopify line item shows a stray "fulfillment_status: unfulfilled" option for about a year. [R] https://community.shipstation.com/order-source-integrations-4/fix-fulfillment-status-bug-in-shopify-sync-6231 (about Oct 2026)
 
-### 7. Printing problems and ShipStation Connect (desktop helper app)
+### 6. Order sync failures, stuck imports, outages (18)
 
-- Connect loses printer assignments, sometimes daily; sleep/power-saving breaks the connection; labels default to the wrong printer. [V] https://community.shipstation.com/t5/ShipStation-Features/Shipstation-Connect-Unstable/m-p/18281 (about 2 years old)
-- Packing slips sent to the label printer instead of the selected document printer. [V] https://community.shipstation.com/t5/Printing-Documents/Feedback-Shipstation-Connect-printing-defaults-and-printer/m-p/16879
-- "Printing Error" while the same PDF prints fine when downloaded; causes include two Connect versions running at once or duplicate workstation names; fix is uninstall, delete leftover AppData folders, reinstall. [V] https://community.shipstation.com/t5/ShipStation-Features/Label-printer-is-still-not-printing-quot-Printing-Error-quot/m-p/24809 , https://community.shipstation.com/ideas/printer-works-fine-no-shipstation-error-yet-labels-are-not-printing-5119
-- Label shown as printed but nothing came out. [V] https://community.shipstation.com/t5/Strategies-Workflows/Label-show-printed-never-actually-printed-out/m-p/575 (old)
-- Connect not starting, not finding the printer, printing tiny labels. [V] https://community.shipstation.com/t5/ShipStation-Features/Shipstation-Connect-Not-working/m-p/29493 (recent, date unconfirmed)
-- Staff statement that wireless and Rollo printers are not recommended/supported. [V] https://community.shipstation.com/t5/ShipStation-Features/Dropping-devices-printers-amp-weigh-scale/m-p/16612
-- Official help confirms the failure modes (other software claiming the printer, unplugging a printer while Connect runs requires reset). [V] https://help.shipstation.com/hc/en-us/articles/19621238678171
+- The orders page does not pick up new orders for roughly 4-6 hours; store status must be refreshed manually and takes 30+ seconds. [R] SH-1, 2026-09-18
+- Order updates and location changes made in Shopify are not synced, leading to double shipments and unpaid orders going out (a $550 order cited). [R] SH-1, 2026-09-15
+- Sync stops with no alert; the merchant finds out the next day. [R] SH-3, 2025-10-28
+- Stores stuck: BigCommerce import stuck for three days; two Shopify stores stuck for three weeks; a full day of Shopify orders not importing with nothing on the status page. [R] https://community.shipstation.com/shipstation-features-3/bigcommerce-connected-store-stuck-all-day-6143 , https://community.shipstation.com/order-source-integrations-4/shopify-stuck-for-3-weeks-is-support-gone-6166 , https://community.shipstation.com/order-source-integrations-4/shopify-integration-not-importing-orders-6291 (about Aug-Nov 2026)
+- Status page lag: an outage was not shown until the user phoned. [R] TP3, 2026-08-21. A decade-long customer mentions the service going down for 3+ days. [R] SH-2, 2026-04-21
+- Ship-from location no longer written back to Shopify after a September update. [R] https://community.shipstation.com/order-source-integrations-4/shipstation-shopify-integration-broken-5978 (about Apr 2026)
+- Tracking not updating in Amazon Seller Central for six weeks. [R] TP-1, 2026-11-24
+- Unverified [3P]: the dated 2026 outage timeline (April 8 and 14, etc.) from status-tracker blogs. The earlier version's "40+ minutes" and "working as intended" items were not found on the pages read.
 
-### 8. Automation rule confusion
+### 7. Login, lockouts, suspension, security friction (13) - new theme
 
-- Rules with conflicting actions give results that depend on run order; the only way to diagnose is to read an order's activity log. [V] https://community.shipstation.com/t5/ShipStation-Features/ShipStation-Automation-Rules-with-video/m-p/21203
-- Multiple criteria lines are ANDed, so a rule meant as "A or B" never fires; workaround is one rule per condition. Idea thread: "one rule can only have one criteria". [V] https://community.shipstation.com/ideas/one-rule-can-only-have-one-criteria-3832
-- Rules evaluate the whole order, not line items/SKUs; workaround is product default tags. Rules cannot create batches. [V] https://community.shipstation.com/t5/Strategies-Workflows/Automation-Rules-based-on-line-items-in-orders/m-p/24455 , https://community.shipstation.com/t5/Strategies-Workflows/Automation-Rules-to-Batch-Orders/m-p/24711
-- Rules run only at import; changes need a manual "reprocess". Product shipping defaults "not working". [V] https://community.shipstation.com/t5/ShipStation-Features/Product-shipping-defaults-not-working/m-p/20897
-- G2: automations do not fire reliably; advanced automation confusing to set up; Capterra: items sometimes tagged incorrectly. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- Most forum threads are 1-4 years old.
+- Periodic account lockouts ("unknown error", then "account locked") stop hundreds of orders until support restores access; leaving after ten years. [R] SH-4, 2025-05-23
+- Has to log in about five times every morning, for months. [R] https://community.shipstation.com/shipstation-features-3/always-being-logged-out-6114 (about Jul 2026)
+- Mobile app requires a browser login first and often still fails or blocks the account; several users say they are looking for another platform; staff said in-app MFA was being built. [R] https://community.shipstation.com/shipstation-features-3/mobile-app-disaster-1873 , https://community.shipstation.com/shipstation-features-3/you-broke-the-mobil-app-1891 (2025)
+- Also read: wrong password leads to a lockout with money stuck in the account (TP-3, 2026-05-26); accounts closed "for security reasons" with no explanation (SH-2, 2026-02-17; SH-4, 2025-06-26); login harder than a bank (CAP-1, 2025-05-30).
 
-### 9. Batch, combine and split workflow problems
+### 8. Printing and ShipStation Connect (12)
 
-- Combining orders after building a batch leaves the batch with the old count and causes "no carrier selected" errors; fix is undo and rebuild. [V] https://community.shipstation.com/t5/ShipStation-Features/Buggy-Batches-amp-Combined-Orders/m-p/1668 (old)
-- Moving/removing orders between batches is unresponsive. [V] same thread
-- No clean undo for an accidental combine; ship-to data does not revert. Combining with a partially shipped order marked everything shipped. [V] https://community.shipstation.com/ideas/undo-combined-shipping-3565 , https://community.shipstation.com/t5/ShipStation-Features/Problems-when-combining-with-partially-shipped-order/m-p/13612
-- Multi-package orders must be split manually; no master tracking number for multi-box shipments. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- Mostly older threads (2021-2024).
+- Connect must be refreshed daily after a few minutes of inactivity and re-logged weekly. [R] SH-1, 2026-09-18. Must reconnect at least once a day and re-enter shipping settings after a shutdown. [R] TP3, 2026-07-02
+- Batches printed through Connect pause between labels; the downloaded PDF prints continuously. [R] https://community.shipstation.com/shipstation-features-3/shipstation-connect-issue-6219 (about Sep 2026)
+- Sometimes a label silently does not print and the alert is too easy to miss. [R] TP3, 2026-09-02
+- Also read: "Printing Error - problem downloading the document" from March 2024 with several users affected for a week (https://community.shipstation.com/shipstation-features-3/label-printer-is-still-not-printing-printing-error-1286); Connect not starting, not finding the printer, printing tiny labels (https://community.shipstation.com/shipstation-features-3/shipstation-connect-not-working-2122 , 2025); bulk label printing broke for ten days (SH-4, 2025-03-26); support claimed a low-cost printer was incompatible and steered to $200-380 models, though it worked (TP-3, 2026-05-26).
+- Older background (about 2023, outside the count): printer assignments lost daily, confirmed by several users; staff tie it to sleep mode. [R] https://community.shipstation.com/shipstation-features-3/shipstation-connect-unstable-774
+- Removed: the "wireless and Rollo printers not supported" staff statement (not re-read).
 
-### 10. Onboarding and setup friction
+### 9. Carrier connection and coverage (10)
 
-- G2: connecting Etsy and Amazon can require support help; initial setup called complicated by some. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- Retail Exec review: setup and training take longer than they should for less technical users; workflows need trial and error. [3P editorial] https://theretailexec.com/tools/shipstation-review/
-- Good onboarding experiences usually mention a human onboarding specialist or call, which suggests the product does not self-explain. [V + I] https://apps.shopify.com/shipstation/reviews
-- Capterra: after an account manager set things up, later messages went unanswered. [V] https://www.capterra.com/p/155621/ShipStation/reviews/?page=13
+- A carrier account can look connected while failing to authenticate, rate or label; the reviewer reports hundreds of hours lost on recurring re-authentication. [R] TP-1, 2026-09-04
+- Default UPS account greyed out for three weeks with no fix. [R] SH-2, 2026-02-03
+- Carrier apps disconnect on their own and must be reconnected constantly. [R] CAP-1, 2025-05-30
+- Also: Canada Post manifests broken for six weeks (Shopify 3-star, 2025-08-15); international FedEx integration down 3.5 weeks (TP-3, 2026-06-12).
 
-### 11. Mobile app
+### 9. International: customs documents and duties (10) - new theme
 
-- Google Play about 2.1-2.2 stars vs 4.6 on iOS. [V] https://play.google.com/store/apps/details?id=com.shipstation.app , https://apps.apple.com/ca/app/shipstation-mobile/id972151811
-- April-May 2025 forum threads "Mobile App Disaster" / "You Broke the Mobil App": users must sign in via a browser/desktop first, making the app unusable for them. [V] https://community.shipstation.com/t5/ShipStation-Features/Mobile-App-Disaster/td-p/27523 , https://community.shipstation.com/t5/ShipStation-Features/You-Broke-the-Mobil-App/m-p/28033
-- July 2025 App Store review: app crashes when opening Shipments; others: slow start (about a minute), repeated false order notifications. [V] https://apps.apple.com/ca/app/shipstation-mobile/id972151811
-- Software Advice: mobile is less capable than desktop. [V] https://www.softwareadvice.com/scm/shipstation-profile/reviews/
+- No way to attach USMCA/CUSMA or Section 232 forms or name your own broker. [R] SH-2, 2026-04-29; SH-3, 2025-11-18
+- A default was changed so the shipper pays duties and taxes; nobody was notified for 19 days. [R] SH-3, 2025-11-24. Back-charged $500 in duties although the option was unchecked. [R] SH-2, 2026-03-02
+- DDP guarantee terms changed without notice; nearly $1,000 billed for shipments delivered 12 weeks earlier. [R] SH-2, 2026-02-17
+- Also: no option for the carrier to file AES (TP-2, 2026-08-22); no bulk update of customs forms (CAP-1, 2026-11-12).
 
-### 12. Inventory limitations
+### 11. Onboarding and setup friction (6)
 
-- Inventory is one-way: sales decrement ShipStation's count but stock is not pushed back to stores (reviewer claim; a paid inventory add-on now exists). [V] https://www.softwareadvice.com/scm/shipstation-profile/reviews/
-- A reviewer says the inventory sync add-on broke stock for ~3,500 SKUs on their site with no fix in 24 hours. [V] https://appnavigator.io/app/shipstation/reviews/1694354 (mirror of Shopify review, date unconfirmed)
-- Only one warehouse considered at a time for ship-from selection; no lot tracking or advanced replenishment. [V / 3P] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- HN (2019, old; commenter worked for ShipHero): inventory issues appear above ~1k orders/month. https://news.ycombinator.com/item?id=20412194
+- A month spent trying to set up; "overly complex, unintuitive"; billed anyway. [R] SH-2, 2026-01-03
+- Needed multiple calls and tutorials; a small seller judged it not worth the time. [R] SH-4, 2025-06-02
+- Subscribed hoping for a setup call-back that never came. [R] TP-1, 2026-09-16
+- Counterpoint [R]: the newest positive reviews are mostly about guided onboarding calls; one says the software is "pretty deep", so a live person sped setup up (Shopify, 2026-09-17). [I] The product does not self-explain.
 
-### 13. Reporting limitations
+### 12. Claims and insurance handling (5)
 
-- No daily inventory snapshots (painful for fiscal year-end counts). [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- Reporting described as basic and not customizable. [3P] https://tekpon.com/software/shipstation/reviews/
-- Carrier adjustments are hard to tie back to shipments (see item 4), which is also a reporting gap. [I]
-- Thin evidence overall; this was the least-mentioned theme.
+- Carrier says only the label purchaser (ShipStation) can request the refund; ShipStation would not. [R] TP-3, 2026-07-10
+- Insurance provider switched without notice of exclusions; 275 insured packages turned out uninsurable. [R] TP-3, 2026-06-12
+- No process for tracking claims; never paid on any claim. [R] TP3, 2025-05-14
+
+### 12. Silent default changes and upsell prompts (5) - new theme
+
+- Insurance switched on for all orders by default without the user's knowledge. [R] TP-1, 2026-11-30
+- An insurance prompt on every shipment that cannot be disabled; another user calls it a dark pattern; the community manager confirmed there is no setting. [R] https://community.shipstation.com/shipstation-features-3/how-do-i-get-rid-of-this-insurance-request-on-every-shipment-make-it-stop-6126 (about Aug 2026)
+- A yellow warning icon on every uninsured order; a user training a new employee has to explain which warnings are real. [R] https://community.shipstation.com/shipstation-features-3/upset-with-new-warnings-on-insurance-6010 (about Apr 2026)
+
+### 12. Reporting gaps (5)
+
+- Monthly numbers require merging several reports. [R] TP3, 2025-04-16
+- Request for a transaction-history export with tax breakdown. [R] https://community.shipstation.com/shipstation-features-3/export-transaction-history-with-cost-breakdown-6332 (Dec 2026)
+- No receipt showing shipping cost; hard to reconcile each transaction. [R] TP3, 2025-02-10 and 2025-01-30
+
+### 15-19. Low-count themes
+
+- **Batch, combine, split, multi-package (4)**: combine/split paywalled (above); the API wipes the remaining quantity after a partial shipment (TP-1, 2026-11-19); the new multi-package screen does not print which item goes in which box unless a specific template is used (https://community.shipstation.com/shipstation-features-3/multi-package-shipments-breakdown-is-missing-from-the-packing-slip-how-to-know-what-goes-where-6293 , about Nov 2026). [R]
+- **Speed (3)**: labels sometimes take very long to process (CAP-1, 2025-04-07); heavy on low-spec workstations (CAP-2, 2026-04-06); "slow, clunky" (TP-2, 2026-07-20). [R] The 2023 "slow since update" threads are outside the window.
+- **Inventory (3)**: inventory never accurate (CAP-1, 2025-01-20); SKUs cannot be edited after saving (CAP-2, 2026-02-19). [R]
+- **Unwanted sales calls (3)**: repeated calls after signing up or after asking to stop (TP-1, 2026-11-23, 2026-10-10, 2026-10-07). [R]
+- **Automation rules (2)**: a rule fails with "product default did not apply due to multi-qty/multi-sku order" and nobody at support can explain it (https://community.shipstation.com/shipstation-features-3/automation-rules-not-working-6082 , about Jul 2026); tag changes do not trigger rules (https://community.shipstation.com/shipstation-features-3/automation-rules-live-updates-via-tags-1381 , 2024). [R] The AND/OR and line-item limits from the earlier version were not re-verified.
+- **Mobile app (2 threads, 20 replies)**: see theme 7. [R] App-store ratings were not re-checked.
 
 ---
 
 ## 2. What users say ShipStation does well (must match)
 
-- **Batch label printing**: one Capterra reviewer cut ~80 labels from several hours to about 20 minutes. [V] https://www.capterra.com/p/155621/ShipStation/reviews/?page=7
-- **Automation rules and presets** once configured: reviewers say rules automate nearly every standard shipment. [V] https://www.softwareadvice.com/scm/shipstation-profile/reviews/
-- **Breadth of integrations / multichannel in one grid** (Shopify, Amazon, eBay, Etsy), with tracking written back to each channel. [V] https://www.g2.com/products/shipstation/reviews
-- **All carriers and rates in one place**, discounted rates. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- **Barcode scan-to-verify packing** (praised in Shopify reviews), including on mobile. [V] https://apps.shopify.com/shipstation/reviews
-- **Human onboarding help** when provided. [V] https://apps.shopify.com/shipstation/reviews
-- **Basic flow is quick to learn** for many. [V] https://www.g2.com/products/shipstation/reviews?qs=pros-and-cons
-- A recurring 2026 framing: great feature set held back by sync and reliability. [V] https://apps.shopify.com/shipstation/reviews
+All [R] unless marked.
+
+- **All channels in one place** with labels in one or two clicks (Trustpilot 5-star, 2026-12-08, 2026-11-30, 2026-05-06).
+- **Human-guided onboarding** by a named specialist: the main subject of recent positive reviews on Trustpilot and Shopify (2026-09 to 2026-12).
+- **Label workflow is fast when the back end works** (TP-2, 2026-07-13); "cut our shipping time by a lot" (SH-2, 2026-04-29).
+- **Find an order by scanning a product barcode**: one merchant says no other tool offered it (SH-1, 2026-09-15).
+- **Good for using your own carrier accounts** such as Royal Mail (SH-1, 2026-06-19).
+- **Rate comparison** praised by a user migrating from ShippingEasy (forum, about 2023).
+- **Breadth**: accurate cost references, detailed tracking, API for order integration (CAP-1, 2026-04-03 and 2026-11-20).
+- Recurring framing across low-star reviews: good software, let down by sync, billing and support.
 
 ---
 
-## 3. Competitors (short)
+## 3. Competitors (one review source each, read directly)
 
-Pricing figures come mostly from third-party sites that disagree with each other; verify on vendor pricing pages before using.
+| Product | Source read | What users praise about ease of use | Main complaint in the reviews read |
+|---|---|---|---|
+| **Pirate Ship** | Trustpilot, 34 reviews, 2026-09 to 2026-12 https://www.trustpilot.com/review/pirateship.com?sort=recency | Website called extremely user-friendly; account creation and first label "step by step"; low prices; support by chat praised | When a carrier problem occurs: post-shipment adjustment charges (one claims $1,875 on a $145 label), lost or late UPS packages where the carrier sends the user back to Pirate Ship, and nobody to phone. Also an identity-verification hold during peak season. **Correction:** the earlier version listed feature scope as the main complaint; in reviews read it is adjustments and claims |
+| **Shippo** | Shopify App Store, 18 reviews, 2025-07 to 2026-11 https://apps.shopify.com/shippo/reviews?sort_by=newest | Easy to navigate, a few clicks per shipment, rate comparison; fits one-person shops | Support is AI-first and slow; cannot handle order changes or anything beyond simple shipments; hidden fees; insurance claims near-impossible; customs data not pulled from products |
+| **Veeqo** | Trustpilot, 20 reviews, 2026-03 to 2026-12 https://www.trustpilot.com/review/www.veeqo.com?sort=recency | Free; helped a small eBay seller scale (one 4-star review) | Hard-to-dispute UPS chargebacks and billing surprises; inventory sync stops; outsourced support loops; forced logout every 48 hours with MFA; accounts closed pending document reviews; "cumbersome, confusing, buggy" |
+| **ShippingEasy** | Capterra, 25 reviews (4.8 from 1,133; ease 4.7; service 4.9); mostly 2018-2022 https://www.capterra.com/p/128334/ShippingEasy/reviews/ | Intuitive UI, little learning curve, easy setup, strong support; one reviewer found ShipStation "super confusing" by comparison | 2025 reviews: no seven-day live support; security checks pausing the account; one left for Veeqo. Evidence is old |
+| **Ordoro** | Capterra, 25 reviews (4.7 from 79; ease 4.6; service 4.8); mostly 2013-2022 https://www.capterra.com/p/132074/ordoro/reviews/ | Simple to use, easy setup, responsive human support, good kitting and inventory | Very little: one 2024 review alleges 26 months of overbilling with a partial refund; missing lot tracking. Evidence is thin and old |
+| **Easyship** | Trustpilot, 20 reviews, 2026-10 to 2026-12 https://www.trustpilot.com/review/www.easyship.com?sort=recency | Good international rates; one 5-star praises the account manager | 18 of 20 are 1-star: post-shipment adjustments and duty charges, support taking weeks, accounts locked for verification during Black Friday week, failed pickups, slow refunds |
 
-| Product | Usability praise | Pricing model | Main complaint | Sources |
-|---|---|---|---|---|
-| **Pirate Ship** | Simplest interface, no clutter; a human answers support quickly. Trustpilot ~4.8 (~1,250), Capterra ~4.9 (~1,000), Shopify ~4.9 | Free: no subscription, no markup; pay postage only | USPS/UPS only (no FedEx/DHL), few integrations (no Mercari, WooCommerce gaps reported), no public API, weak for heavy e-commerce batch/automation | https://www.capterra.com/p/172133/Pirate-Ship/reviews/ , https://uk.trustpilot.com/review/pirateship.com?page=2 , https://apps.shopify.com/pirate-ship/reviews |
-| **Shippo** | Quick setup (a reviewer made a first label in under 20 min), easy to train staff, good rate shopping | Free tier ~30 labels/mo; per-label fee (~$0.05-0.07) on own carrier accounts; Pro from ~$17-19/mo by volume [3P] | Billing/refund denials, charged after uninstalling the Shopify app, slow scripted support, hard insurance claims, per-label fees easy to miss. Shopify ~4.2-4.3 | https://apps.shopify.com/shippo/reviews?page=3 , https://checkthat.ai/brands/shippo/reviews , https://ship-audit.com/shippo-review/ |
-| **Veeqo** (Amazon) | Free and a full tool rather than a trial; easy setup; inventory included | Free; revenue from carrier volume [3P] | Slow ("like dial-up" per one reviewer), buggy, inventory miscounts, unreliable sync, order edits not handled, unresponsive support, rate/adjustment complaints. Shopify ~4.0-4.1 | https://www.trustpilot.com/review/www.veeqo.com , https://apps.shopify.com/veeqo/reviews , https://www.capterra.com/p/150907/Veeqo/reviews/ |
-| **ShippingEasy** (same parent as ShipStation) | Easy setup; strongly praised phone/tech support; good USPS/UPS discounts | Free up to ~25 shipments/mo (no support), paid from ~$19.99/mo | Reliability and slow refunds; no support on free plan; much of the review base is 2019-2024 | https://www.capterra.com/p/128334/ShippingEasy/reviews/ , https://ciroapp.com/software/shippingeasy |
-| **Ordoro** | Time-saver; strong dropship routing; shipping + inventory in one | Modular; free shipping-only tier reported, paid tiers $59 to $349-$499/mo (sources conflict) | Gets expensive as you scale; little detailed user evidence found | https://www.softwareadvice.com/scm/ordoro-profile/ , https://costbench.com/software/inventory-management/ordoro/ |
-| **ShipHero** | Intuitive enough to train warehouse staff quickly; responsive support (per G2) | Quote-based WMS; listed from ~$15,000/yr; not public | Opaque pricing, complex setup for small teams, confusing error messages, support can take 24h+ | https://www.g2.com/products/shiphero/reviews , https://www.softwareadvice.com/scm/shiphero-profile/reviews/ |
-| **Easyship** | Usable interface, good international discounts, in-app chat | Free under ~50 shipments/mo, then ~$29/$69/$99 tiers [3P] | Surprise post-shipment charges (one 113 days later), quote vs actual price gaps, account holds with funds stuck, AI auto-reply support; majority-negative recent reviews | https://www.trustpilot.com/review/www.easyship.com , https://www.capterra.com/p/170399/Easyship/ , https://3plinsider.com/reviews/easyship |
-| **ShipWorks** (same parent) | Very fast because it is desktop software; highly customizable | Subscription, reported from ~$189/mo (sources conflict) | Windows desktop, RAM-heavy and freezes, steep learning curve, per-store licensing; small review base (~38 per site) | https://www.capterra.com/p/124587/ShipWorks/ , https://www.getapp.com/operations-management-software/a/shipworks/ |
-| **Sendcloud** (EU-focused) | Ease of use is its top sub-score (4.3/5 on Software Advice); quick to work with | Subscription tiers plus a per-label fee, including on own contracts; mid-2026 price rise reported by one source | Stacked subscription + per-label cost, late carrier surcharges, tickets closed one-sidedly, weak for US-first sellers | https://www.softwareadvice.com/scm/sendcloud-profile/ , https://ecom-tools.de/en/sendcloud-review/ |
+Not re-verified in this pass (kept only as pointers): ShipHero, ShipWorks, Sendcloud, and all competitor pricing figures. [3P]
 
 Cross-competitor patterns [I]:
-1. The best-loved product (Pirate Ship) wins on three things: zero subscription, an uncluttered UI, and a human in support. It loses on scope.
-2. Every aggregator-style product (ShipStation, Shippo, Easyship, Veeqo, Sendcloud) gets the same top complaint class: surprise money (adjustments, per-label fees, charges after cancel) plus slow scripted support.
-3. Free does not buy forgiveness: Veeqo is free and still reviewed poorly on speed and sync.
-4. ShipWorks shows users value raw speed enough to tolerate a desktop app.
+1. **Carrier adjustments and claims hurt every reseller of carrier labels**, including the best-loved one. Whoever makes adjustments explainable and claims owned has a real differentiator.
+2. **Account holds and aggressive security** (lockouts, forced logouts, verification freezes) appear at ShipStation, Veeqo, Easyship, Pirate Ship and ShippingEasy. It is a category problem.
+3. Products praised for ease (Pirate Ship, ShippingEasy, Ordoro) pair a simple UI with a reachable human.
+4. Free does not buy forgiveness (Veeqo).
 
 ---
 
-## 4. UX/product opportunities (22)
+## 4. UX/product opportunities, revised and ordered by evidence
 
-Each is tied to evidence in sections 1-3. All opportunity statements are my inference from that evidence.
+All opportunity statements are my inference [I]; evidence refers to section 1 counts.
 
-**Pricing and billing**
-1. **One public price table with a calculator and no feature paywalls on basics** (own carrier accounts and API included on every paid plan). Evidence: 1.1 API/carrier-fee backlash; Shippo/Sendcloud per-label-fee complaints.
-2. **Price-lock promise and long notice for changes** (e.g. 12-month lock, 90-day notice, grandfathering stated in writing). Evidence: 1.1 one-month notice, forced upgrades.
-3. **Self-serve cancel in two clicks, immediate confirmation, automatic prorated/wallet refund with a stated date; any admin can find it.** Evidence: 1.4 cancellation and post-cancel charges; Shippo charged after uninstall.
-4. **Adjustment ledger**: every carrier adjustment linked to the shipment, showing entered vs carrier-measured weight/dims, the carrier's reason, date, and a one-click dispute; notify at the time it posts. Evidence: 1.4 unexplained adjustments; Easyship and Veeqo same complaint.
-5. **Prevent adjustments up front**: scale integration, saved package presets, dimensional-weight warnings before purchase. Evidence: 1.4; vendor replies blaming weight/dimension mismatch.
-6. **Idempotent payments and instant label-void credit**: no double charges on retries; show wallet top-ups clearly. Evidence: 1.4 triple charges and label never produced.
-
-**Onboarding and defaults**
-7. **First label in under five minutes without a call**: connect store by OAuth, auto-import, built-in discounted USPS/UPS so no carrier setup is needed, guided first label. Evidence: 1.10; Shippo first label in under 20 minutes; Pirate Ship simplicity.
-8. **Smart defaults learned from history**: suggest package, service and weight per SKU from past shipments, and propose presets instead of asking users to build rules first. Evidence: 1.8 product defaults and rule confusion; section 2 praise for presets.
-9. **Progressive disclosure**: a simple default view (orders to ship, buy, print) with advanced features switched on when needed. Evidence: 1.5 busy interface and buried features; Pirate Ship praise.
-10. **In-app ShipStation importer** (stores, presets, rules, products) to capture switchers. Evidence: 1.1 users actively asking where to go.
-
-**Speed and workflow**
-11. **Performance budget as a feature**: instant grid, optimistic UI, no full refresh while the user is typing, rate fetch debounced and non-blocking. Evidence: 1.6 input lag, rate re-fetch per field, auto-refresh; ShipWorks praised for speed; Veeqo criticized for slowness.
-12. **Keyboard-first flow with visible shortcuts and a command palette** (next order, apply preset, buy and print, scan to verify). Evidence: 1.5 hotkeys lost and extra clicks.
-13. **One-off "quick label" path** reachable from anywhere. Evidence: 1.5 quick labels clunky.
-14. **Batches that stay correct**: batch reflects combine/split live, per-order error rows with fix-in-place, partial success, full undo for combine/split/batch. Evidence: 1.9.
-15. **Multi-package shipments as a first-class object** with master tracking where carriers support it. Evidence: 1.9 G2 complaint.
-
-**Printing**
-16. **Printing without a fragile helper app**: browser-native printing first (WebUSB/system dialog with saved per-document printer), and if an agent is needed make it tiny, auto-updating, single-instance, sleep-resilient. Evidence: 1.7 Connect instability. Note [I]: fully silent browser printing has technical limits; needs a feasibility spike.
-17. **Per-document printer mapping that never silently changes, plus print confirmation and a one-click reprint queue**; support popular thermal printers including Rollo and wireless models. Evidence: 1.7 wrong printer, "printed" but nothing came out, unsupported Rollo/wireless.
-
-**Sync and reliability**
-18. **Near-real-time, two-way sync with a visible sync status**: webhooks, last-synced time per store, per-order sync log, manual "refresh this order". Evidence: 1.3 40-minute to 2-hour delays.
-19. **Handle post-import edits explicitly**: address/location/hold/split changes update the order, or show a clear "changed in store" banner with a diff if a label already exists. Evidence: 1.3 edits not syncing.
-20. **Outage-safe imports**: automatic de-duplication, backfill after incidents, a public status page, and in-app incident banners. Evidence: 1.3 April 2026 outages and duplicate orders.
-
-**Automation, support, mobile, data**
-21. **Explainable automation**: rule builder with AND/OR and line-item conditions, a dry-run preview on real orders, conflict warnings, and a "why did this order get this service" trace; rules can re-run on demand. Evidence: 1.8.
-22. **Support as a product promise**: published response times, a human reachable in chat, billing issues handled by people with authority to refund; plus a mobile app with normal sign-in, scan-to-verify and label purchase; plus basic exportable reports (cost per order, adjustments, daily inventory snapshot). Evidence: 1.2, 1.11, 1.12, 1.13; Pirate Ship and ShippingEasy support praise.
+1. **Support as a product promise.** A human reachable in chat on every paid plan, published response times, and a ticket page that shows owner, status and next update date, so "escalated" is never a black hole. Evidence: theme 1 (90).
+2. **Adjustment ledger.** Every carrier adjustment tied to its shipment with entered vs carrier-measured weight and dimensions, reason, date, and one-click dispute; notify when it posts; exportable. Evidence: theme 2 (16 adjustment items); same complaint at Pirate Ship, Veeqo, Easyship.
+3. **Prevent adjustments up front.** Scale integration, saved package presets, dimensional-weight and surcharge warnings (residential, delivery area) before purchase. Evidence: theme 2; vendor replies.
+4. **Clean money handling.** Self-serve cancel visible to the account owner with instant confirmation; no charges after cancel; pay-per-label or exact-amount top-ups; idempotent charges; automatic refund of unused balance; instant credit for voided labels. Evidence: theme 2 (cancellation 10, wallet/duplicate about 28).
+5. **Flat, public pricing with the basics included.** Own carrier accounts, API, combine/split and rate shopping on every paid plan; a 12-month price lock and 90-day notice. Evidence: theme 3 (31).
+6. **No silent changes that cost money, no upsell dressed as a warning.** Any default that affects cost (insurance, duties payer) changes only with explicit consent and appears in a change log; optional add-ons can be switched off permanently. Evidence: themes "silent defaults" (5) and international (10).
+7. **Visible, self-healing sync.** Per-store last-synced time, an alert when sync stalls, per-order refresh, explicit handling of post-import edits (address, items, location, payment status) with a "changed in store" banner, and an honest status page with in-app incident banners. Evidence: theme 6 (18).
+8. **Login that never blocks shipping.** Long-lived sessions on trusted devices, MFA inside the mobile app, self-serve unlock, and a stated reason plus data export when an account is restricted. Evidence: theme 7 (13).
+9. **Carrier connection health.** A status light per carrier account with a test call, a clear re-authentication prompt, and a fallback to platform rates when a connection is down. Evidence: theme 9 (10).
+10. **Printing without a fragile helper.** Browser or system printing first with remembered per-document printers; if an agent is needed, make it auto-reconnecting; a loud "label did not print" alert and a reprint queue; support cheap thermal printers. Evidence: theme 8 (12). Note: silent browser printing has technical limits and needs a feasibility spike.
+11. **Simple default screen and a quick single-label path.** Orders to ship, buy, print; advanced features opt-in; a one-off label from anywhere without a store. Evidence: theme 4 (24).
+12. **Self-explaining onboarding.** First label in minutes without a call (OAuth store connect, built-in discounted rates, guided first label), with an optional human session. Evidence: theme 11 (6) and the onboarding praise.
+13. **International shipping done properly.** Attach customs documents (USMCA, Section 232), choose the broker, explicit per-shipment duties payer with a cost preview, AES/ITN handling, bulk edit of customs lines. Evidence: international theme (10).
+14. **Public known-issues board.** Confirmed bugs listed with status and a target date; customers can subscribe. Evidence: theme 5 (23).
+15. **Owned claims.** File and track carrier and insurance claims inside the app, with insurability checked before the premium is charged. Evidence: claims theme (5); Pirate Ship and Shippo complaints.
+16. **ShipStation importer** for stores, products, presets and rules. Evidence: leavers naming alternatives in theme 3.
+17. **Finance-ready exports.** Transactions with cost and tax breakdown, adjustments, per-order shipping cost, receipts. Evidence: reporting (5).
+18. **Combine, split and multi-package as standard**, with packing slips that show which item goes in which box and partial shipments that keep the remainder open. Evidence: batch theme (4).
+19. **Explainable automation.** A "why did this rule not apply" trace per order, rules that can re-run on tag changes, dry-run on real orders. Evidence: automation (2); thin.
+20. **Performance budget.** Fast grid and label creation on modest hardware. Evidence: speed (3); thin for 2025-2026.
+21. **No sales calls without opt-in.** Evidence: 3 reviews.
+22. **Mobile app with normal sign-in**, scan and label purchase. Evidence: 2 threads with about 20 replies (2025).
 
 ---
 
-## 5. Verified vs inferred, and gaps
+## 5. What changed versus the first version
 
-**Seen in source excerpts (not full pages):** the pricing/API backlash threads and their figures; Shopify sync-delay and edit-sync reviews; Trustpilot adjustment and cancellation complaints; Connect printing threads; automation rule limits; batch/combine threads; mobile app ratings and the 2025 login threads; competitor ratings and headline complaints.
+- **Ranking**: support (90) and billing (54) now rank above pricing (31). The first version put pricing first on impression.
+- **New themes** the snippet-based pass missed: login/lockout/account suspension (13), international documents and duties (10), carrier connection health (10), unfixed known bugs (23), silent default changes and upsell prompts (5), claims handling (5), unwanted sales calls (3).
+- **Demoted**: speed (3), automation rules (2), batch/combine (4), inventory (3), mobile (2 threads). Their earlier evidence was mostly 2021-2024 forum threads.
+- **Corrected facts**: Trustpilot is 3.5 from 741 reviews (was "3.0-3.4, about 644"); Capterra 4.6 from 974; Shopify 4.3 with 18% one-star. Sync delay evidence is "4-6 hours" (2026-09-18), not "40+ minutes". The own-carrier fee thread dates from about 2023 and the fee is tiered $5-$95 by plan. Current plan prices and the Standard-tier gating are confirmed on the pricing page.
+- **Removed or downgraded**: all G2-sourced statements; Google Play and App Store ratings (not re-checked); the "working as intended" and vendor-acknowledgement claims; the Rollo/wireless statement; claims sourced to the two forum threads that no longer resolve; the third-party outage timeline stays [3P].
+- **Competitors**: Pirate Ship's main complaint is adjustments and claims, not missing features. ShipHero, ShipWorks and Sendcloud were not re-verified.
 
-**Third-party, unverified:** July 2025 plan restructure details and dollar examples; 2026 outage dates and durations; most competitor pricing numbers; the Reddit 10x claim.
+## 6. Read directly vs inferred, and remaining gaps
 
-**My inference:** the ranking order; the cross-competitor patterns; all 22 opportunities; the reading that praised onboarding depends on human help.
+**Read directly [R]:** everything in section 1 with a source key or forum URL; the pricing table; section 2; section 3 table.
 
-**Gaps to close before relying on this for decisions:**
-- Reddit (not accessible) is likely the richest source of candid switching stories. Needs manual review.
-- Open the cited G2/Capterra/Trustpilot/Shopify pages to confirm dates and context; none were read in full.
-- Performance evidence for 2025-2026 is thin; older forum threads may describe issues since fixed.
-- Reporting and inventory evidence is thin.
-- Sites that could not be fetched (need to be allowed in the session's network settings to read directly): apps.shopify.com, www.trustpilot.com, www.g2.com, www.capterra.com, community.shipstation.com. reddit.com is blocked to the search tool itself.
+**Still third-party [3P]:** July 2025 "eight legacy plans" detail and the $59.99 to $149.99 example; the dated 2026 outage list; competitor pricing.
+
+**My inference [I]:** theme coding and therefore the counts' exact values; cross-competitor patterns; all opportunities; the reading that onboarding depends on human help.
+
+**Gaps:**
+- Reddit and G2 remain unread. Reddit is likely the richest source of switching stories; it needs a logged-in manual review.
+- The sample is weighted to low-star reviews by design; it cannot say what share of all users hit each problem.
+- Forum dates are relative; months are approximate.
+- Capterra was read in "most helpful" order, not newest.
+- Automation, speed, inventory and mobile have thin 2025-2026 evidence; do not over-invest on the strength of this report alone.

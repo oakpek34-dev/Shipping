@@ -85,6 +85,13 @@ Hâlâ doğrulanmamış: yardım merkezindeki tam mağaza listesi (~131), otomas
 - Araştırma sayfaların kendisi okunarak yeniden yapıldı ve tamamlandı (yukarıdaki bölüm).
 - GitHub: kullanıcı `oakpek34-dev/Shipping` deposunu açtı (boştu); ilk gönderim `main` dalına yapıldı.
 
+## Kullanıcı geri bildirimi (2026-12-10)
+- Kullanıcı ilk ekran görüntülerini beğenmedi: "iyi değil, hatta daha kötü gibi" (kullanmadan emin olamadığını da söyledi). Mevcut arayüz yeniden tasarlanacak.
+- İstek: ShipStation'ı, sahibi olan şirketin (Auctane) diğer ürünlerini ve benzer diğer siteleri arayüz/kullanım açısından iyice incele; ortak noktaları çıkar; hepsinden iyisini yap.
+- Karar: Whatnot hesabı yok → önce Shopify bağlantısı. Ama Shopify'dan ÖNCE arayüz araştırması ve yeniden tasarım yapılacak.
+- Açık soru: Shopify için hangi mağaza bağlanacak (ortam ayarlarında `smile-art-design.myshopify.com` görünüyordu; kullanıcı henüz doğrulamadı).
+- Devam eden iş: 3 arka plan araştırması (Auctane ailesi; Shippo/Pirate Ship/Easyship/Sendcloud; Veeqo/Ordoro/ShipHero/Rollo/Shopify Shipping). Raporlar `docs/arastirma/arayuz-*.md`, rakip ekran görüntüleri `docs/arastirma/rakip-ekranlari/`.
+
 ## Sıradaki adımlar
 1. Whatnot bağlantısı (API artık açık; adres alanları için Whatnot uygulama onayı gerekiyor, kullanıcı başvurmalı).
 2. Shopify bağlantısı (otomatik sipariş çekme + takip numarasını geri yazma).

@@ -4,7 +4,7 @@ import { PageHeader, PageSkeleton } from "@/components/ui";
 import { carriers, getCarrier } from "@/lib/carriers";
 import { db } from "@/lib/db";
 import { requireCtx } from "@/lib/session";
-import { addCarrier, removeCarrier } from "../actions";
+import { addCarrier, removeCarrier } from "../../actions";
 
 export const metadata = { title: "Carriers" };
 

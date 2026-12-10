@@ -1,6 +1,6 @@
 # Proje notları (Türkçe tutulur, her önemli adımda güncellenir)
 
-Son güncelleme: 2026-12-10
+Son güncelleme: 2026-12-10 (arayüz 2. sürüm)
 
 ## Proje
 - Amaç: ShipStation'a rakip, ABD odaklı, çok kanallı kargo/etiket platformu. Kullanıcı hem kendi kullanacak hem abonelikle satacak.
@@ -90,12 +90,33 @@ Hâlâ doğrulanmamış: yardım merkezindeki tam mağaza listesi (~131), otomas
 - İstek: ShipStation'ı, sahibi olan şirketin (Auctane) diğer ürünlerini ve benzer diğer siteleri arayüz/kullanım açısından iyice incele; ortak noktaları çıkar; hepsinden iyisini yap.
 - Karar: Whatnot hesabı yok → önce Shopify bağlantısı. Ama Shopify'dan ÖNCE arayüz araştırması ve yeniden tasarım yapılacak.
 - Açık soru: Shopify için hangi mağaza bağlanacak (ortam ayarlarında `smile-art-design.myshopify.com` görünüyordu; kullanıcı henüz doğrulamadı).
-- Devam eden iş: 3 arka plan araştırması (Auctane ailesi; Shippo/Pirate Ship/Easyship/Sendcloud; Veeqo/Ordoro/ShipHero/Rollo/Shopify Shipping). Raporlar `docs/arastirma/arayuz-*.md`, rakip ekran görüntüleri `docs/arastirma/rakip-ekranlari/`.
+- Arayüz araştırması TAMAMLANDI (3 rapor): `docs/arastirma/arayuz-auctane.md`, `arayuz-bagimsiz-rakipler.md`, `arayuz-operasyon-rakipleri.md`; 107 rakip ekran görüntüsü `docs/arastirma/rakip-ekranlari/` altında. Kaynak: resmi yardım sayfaları ve mağaza listeleri; hiçbir ürüne giriş yapılmadı, canlı kullanım/hız ölçülmedi.
+
+## Arayüz araştırmasından çıkan ortak kalıp
+- Şirket: Auctane 2026-06-01'de WWEX Group ile birleşti, adı "ShipStation Global". Markalar: ShipStation, Stamps.com, Packlink, Metapack, GlobalPost. ShipEngine → "ShipStation API" (Şubat 2025). Endicia kapatıldı (Ocak 2026, Stamps.com'a yönlendiriyor). ShippingEasy ve ShipWorks hâlâ satılıyor ama marka listesinde yok.
+- Ortak kalıp (ShipStation, Shippo, Ordoro, Stamps.com, ShippingEasy, Veeqo): sipariş tablosu = çalışma tezgâhı; tek sipariş seçilince sağda panel; çoklu seçimde panel toplu işleme döner; fiyat satın alma düğmesinin yanında; kayıtlı paketler; eğer/ise kuralları; tek tık yazdırma için masaüstü yardımcı uygulama.
+- En iyi çözümler: Pirate Ship (tek önerilen fiyat + nedeni, toplu toplam), Shippo (yan panel, satırda eksik bilgi), Veeqo (düğmede canlı toplam: "Buy 3 labels: $18.46"), Ordoro (hata satırda), Shopify (aynı ürünlere göre gruplama), Sendcloud (gönderi zaman çizelgesi), Easyship (genel arama).
+- ShipStation'ın zayıflıkları: üç ayrı arayüz (Legacy/New/Simplified), ilk sipariş satırının üstünde 5 kat kontrol, panel "Show Sidebar" kutusunun arkasında, iki ayrı arama, etiket alırken açılan pencere zinciri, toplu hata açılır pencerede, kurallar yalnızca içe aktarmada çalışıyor.
+
+## Arayüz 2. sürüm (2026-12-10) — yapılanlar
+- Siparişler artık "tezgâh": yoğun tablo + sağda kalıcı panel (ayrı sayfa yok). `/orders/[id]` eski bağlantıları panele yönlendirir.
+- Panel: paketlenecek ürünler, adres, ağırlık/ölçü; ağırlık varsa fiyatlar kendiliğinden gelir, ağırlık değişince 0,6 sn sonra yenilenir (eski liste ekranda kalır).
+- Tek "Recommended" fiyat + nedeni (`src/lib/rates.ts`): en ucuz; müşteri hızlı kargo ödediyse 2 günde varan en ucuz; 1 $'a kadar farkla daha hızlısı varsa o. Diğerleri fark olarak ("$4.31 more · 2 days faster"). Düğmede fiyat: "Buy label · $5.87".
+- Satın alınca "Next order" ile sıradaki siparişe geçiş.
+- Gönderici adresi yoksa panelin içinde sorulur (Ayarlar'a gitmek gerekmez).
+- Toplu işlem: çoklu seçim → her sipariş için en iyi fiyat → "Buy 9 labels · $78.55" → "Print 9 labels" (tek yazdırma sayfası `/labels/batch?ids=`). Hata sipariş satırında gösterilir.
+- Klavye: ↑↓/j k gezin, Enter aç, X seç, Esc kapat, / ara.
+- Üstte 4 sayaç: Ready to ship, On hold, Shipped today, Label spend today. Ağırlığı eksik siparişler için "N need a weight" süzgeci ve satırda "Add weight".
+- Arama genişledi: sipariş no, isim, e-posta, şehir, ZIP, SKU, ürün adı, takip numarası.
+- Koyu sol menü; ikincil sayfalar `src/app/(app)/(padded)/` altına taşındı.
+- Test (Playwright, `localhost:3100`): ilk kullanım, panelde adres, fiyat, ağırlık değişimi, satın alma, sıradaki sipariş, klavye, 9'lu toplu alım ve toplu yazdırma, iptal, eski bağlantı, CSV, mobil — hepsi geçti, konsol hatası yok. `eslint`, `tsc`, `next build` temiz.
+- Yayında DEĞİL. Kullanıcı henüz yeni görünümü onaylamadı.
+- Çalışma klasörü artık `/home/user/shipping` (depo klonu). Yerel test veritabanı makine yeniden başlayınca kapanıyor: `pg_ctlcluster 16 main start`.
 
 ## Sıradaki adımlar
-1. Whatnot bağlantısı (API artık açık; adres alanları için Whatnot uygulama onayı gerekiyor, kullanıcı başvurmalı).
-2. Shopify bağlantısı (otomatik sipariş çekme + takip numarasını geri yazma).
-3. Toplu etiket (çoklu seçim) ve klavye kısayolları.
+1. Kullanıcının yeni arayüz hakkındaki görüşünü almak; tıklanabilir deneme adresi için yayına alma (barındırma + veritabanı gerekli).
+2. Shopify bağlantısı (otomatik sipariş çekme + takip numarasını geri yazma). Whatnot ertelendi: kullanıcının Whatnot hesabı yok.
+3. Kayıtlı paketler ekranı, ürün başına hatırlanan paket/ağırlık, "bunu kural yap".
 4. EasyPost'u gerçek test anahtarıyla doğrulamak.
 5. Otomasyon kuralları (VE/VEYA, ürün satırı koşulu, "neden" açıklaması).
 6. Abonelik/ödeme (Stripe) ve herkese açık fiyat sayfası.

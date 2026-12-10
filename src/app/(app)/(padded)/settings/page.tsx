@@ -3,7 +3,7 @@ import { StatefulForm } from "@/components/form";
 import { PageHeader, PageSkeleton } from "@/components/ui";
 import { db } from "@/lib/db";
 import { requireCtx } from "@/lib/session";
-import { saveShipFrom } from "../actions";
+import { saveShipFrom } from "../../actions";
 
 export const metadata = { title: "Settings" };
 

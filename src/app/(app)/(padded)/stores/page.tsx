@@ -4,7 +4,7 @@ import { PageHeader, PageSkeleton } from "@/components/ui";
 import { db } from "@/lib/db";
 import { dateTime } from "@/lib/format";
 import { requireCtx } from "@/lib/session";
-import { importCsv, loadSampleOrders, removeStore } from "../actions";
+import { importCsv, loadSampleOrders, removeStore } from "../../actions";
 
 export const metadata = { title: "Selling channels" };
 

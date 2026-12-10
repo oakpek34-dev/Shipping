@@ -1,0 +1,5 @@
+order number,order date,ship name,address 1,address 2,city,state,zip,country,email,sku,item name,quantity,unit price,weight oz,notes
+WN-20418,2026-12-08,Ava Morales,1420 Maple Ave,Apt 3B,Columbus,OH,43215,US,ava.morales@example.com,CARD-PKM-151,Trading Card Booster Box,1,129.99,22,
+WN-20418,2026-12-08,Ava Morales,1420 Maple Ave,Apt 3B,Columbus,OH,43215,US,ava.morales@example.com,SLV-100,Card Sleeves 100 ct,2,6.50,3,
+WN-20419,2026-12-08,Noah Whitfield,77 Harbor View Dr,,Charleston,SC,29401,US,noah.w@example.com,FIG-VNL-042,Vinyl Figure #42,1,34.00,9,Leave at side door
+WN-20420,2026-12-09,"Chen, Lily",3308 N Lamar Blvd,,Austin,TX,78705,US,lily.chen@example.com,HAT-SNAP-BLK,Snapback Cap Black,3,24.00,5,

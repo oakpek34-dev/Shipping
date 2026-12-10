@@ -1,0 +1,217 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum OrderStatus {
+  AWAITING_PAYMENT
+  AWAITING_SHIPMENT
+  ON_HOLD
+  SHIPPED
+  CANCELLED
+}
+
+enum ShipmentStatus {
+  PURCHASED
+  VOIDED
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  sessions     Session[]
+  memberships  Membership[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Organization {
+  id              String           @id @default(cuid())
+  name            String
+  createdAt       DateTime         @default(now())
+  memberships     Membership[]
+  stores          Store[]
+  carrierAccounts CarrierAccount[]
+  shipFroms       ShipFrom[]
+  packagePresets  PackagePreset[]
+  orders          Order[]
+  shipments       Shipment[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  userId         String
+  organizationId String
+  role           Role         @default(MEMBER)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+}
+
+/// A connected selling channel (Shopify store, marketplace account, CSV source...)
+model Store {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  channel        String // adapter key, see src/lib/channels
+  name           String
+  credentialsEnc String? // AES-256-GCM encrypted JSON
+  active         Boolean      @default(true)
+  lastSyncAt     DateTime?
+  lastSyncError  String?
+  createdAt      DateTime     @default(now())
+  orders         Order[]
+
+  @@index([organizationId])
+}
+
+model CarrierAccount {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  provider       String // adapter key, see src/lib/carriers
+  name           String
+  credentialsEnc String?
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  shipments      Shipment[]
+
+  @@index([organizationId])
+}
+
+model ShipFrom {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  label          String
+  name           String
+  company        String?
+  street1        String
+  street2        String?
+  city           String
+  state          String
+  zip            String
+  country        String       @default("US")
+  phone          String?
+  isDefault      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+}
+
+model PackagePreset {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  lengthIn       Float
+  widthIn        Float
+  heightIn       Float
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+}
+
+model Order {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  storeId        String
+  store          Store        @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  externalId     String
+  orderNumber    String
+  status         OrderStatus  @default(AWAITING_SHIPMENT)
+  orderedAt      DateTime
+  customerName   String
+  customerEmail  String?
+  shipName       String
+  shipCompany    String?
+  shipStreet1    String
+  shipStreet2    String?
+  shipCity       String
+  shipState      String
+  shipZip        String
+  shipCountry    String       @default("US")
+  shipPhone      String?
+  requestedService String?
+  totalCents     Int          @default(0)
+  shippingPaidCents Int       @default(0)
+  currency       String       @default("USD")
+  weightOz       Float?
+  notes          String?
+  tags           String[]     @default([])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  items          OrderItem[]
+  shipments      Shipment[]
+
+  @@unique([storeId, externalId])
+  @@index([organizationId, status, orderedAt])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sku            String?
+  name           String
+  quantity       Int
+  unitPriceCents Int     @default(0)
+  weightOz       Float?
+
+  @@index([orderId])
+}
+
+model Shipment {
+  id               String          @id @default(cuid())
+  organizationId   String
+  organization     Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  orderId          String
+  order            Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrierAccountId String?
+  carrierAccount   CarrierAccount? @relation(fields: [carrierAccountId], references: [id], onDelete: SetNull)
+  provider         String
+  carrier          String
+  service          String
+  trackingNumber   String
+  trackingUrl      String?
+  labelUrl         String? // external label file; null means we render the label ourselves
+  externalId       String?
+  costCents        Int
+  currency         String          @default("USD")
+  weightOz         Float
+  lengthIn         Float?
+  widthIn          Float?
+  heightIn         Float?
+  fromSnapshot     Json
+  status           ShipmentStatus  @default(PURCHASED)
+  channelNotifiedAt DateTime?
+  channelNotifyError String?
+  createdAt        DateTime        @default(now())
+
+  @@index([organizationId, createdAt])
+  @@index([orderId])
+}
